@@ -1,4 +1,5 @@
-from calc import add, subtract, multiply
+import pytest
+from calc import add, subtract, multiply, divide, average, is_even
 
 
 def test_add():
@@ -11,3 +12,21 @@ def test_subtract():
 
 def test_multiply():
     assert multiply(4, 3) == 12
+
+
+def test_divide():
+    assert divide(10, 2) == 5
+
+
+def test_divide_by_zero():
+    with pytest.raises(ValueError):
+        divide(1, 0)
+
+
+def test_average():
+    assert average([2, 4, 6]) == 4
+
+
+def test_is_even():
+    assert is_even(4) is True
+    assert is_even(7) is False
